@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك الأسئلة الشامل - اللغة العربية للصف الأول الثانوي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c5f8a;
+            --secondary: #4CAF50;
+            --accent: #FF9800;
+            --light: #f5f5f5;
+            --dark: #333;
+            --correct: #4CAF50;
+            --wrong: #f44336;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), #1a3d5c);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        
+        .dashboard-card i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .dashboard-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .dashboard-card p {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .filter-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .filter-btn {
+            padding: 8px 15px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .question-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-right: 5px solid var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .question-number {
+            background-color: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background-color: #f5f9ff;
+            border-color: var(--primary);
+        }
+        
+        .option.selected {
+            background-color: #e3f2fd;
+            border-color: var(--primary);
+        }
+        
+        .option.correct {
+            background-color: #e8f5e9;
+            border-color: var(--correct);
+        }
+        
+        .option.wrong {
+            background-color: #ffebee;
+            border-color: var(--wrong);
+        }
+        
+        .option-label {
+            background-color: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        
+        .option-text {
+            flex: 1;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        #submit-btn {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        #submit-btn:hover {
+            background-color: #3d8b40;
+            transform: translateY(-2px);
+        }
+        
+        #reset-btn {
+            background-color: #f0f0f0;
+            color: var(--dark);
+        }
+        
+        #reset-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        #show-all-btn {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        #show-all-btn:hover {
+            background-color: #e68900;
+        }
+        
+        .results {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            display: none;
+        }
+        
+        .results-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        
+        .level {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .feedback {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        
+        .correct-answers {
+            margin-top: 25px;
+        }
+        
+        .correct-answer {
+            background-color: #e8f5e9;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border-right: 3px solid var(--correct);
+        }
+        
+        .recommendations {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #fff8e1;
+            border-radius: 8px;
+            border-right: 3px solid var(--accent);
+        }
+        
+        .recommendations h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stat-box {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            min-width: 120px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-right: 10px;
+            background-color: #e3f2fd;
+            color: var(--primary);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .page-btn {
+            padding: 8px 15px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .page-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .timer {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-card {
+                padding: 15px;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>بنك الأسئلة الشامل - اللغة العربية للصف الأول الثانوي</h1>
+            <p>الوحدة الأولى: القيم الإنسانية في القرآن والمواضيع المتعلقة بها</p>
+        </header>
+        
+        <div class="dashboard">
+            <div class="dashboard-card">
+                <i class="fas fa-book-open"></i>
+                <h3>إجمالي الأسئلة</h3>
+                <p id="total-questions">0</p>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>الأسئلة المجابة</h3>
+                <p id="answered-questions">0</p>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-clock"></i>
+                <h3>الوقت المنقضي</h3>
+                <p id="timer-display">00:00</p>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-trophy"></i>
+                <h3>أفضل نتيجة</h3>
+                <p id="best-score">0%</p>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <div class="filter-section">
+            <h3>تصفية الأسئلة حسب الموضوع:</h3>
+            <div class="filter-options">
+                <button class="filter-btn active" data-filter="all">جميع الأسئلة</button>
+                <button class="filter-btn" data-filter="quran-values">القيم في القرآن</button>
+                <button class="filter-btn" data-filter="justice">العدل والأمانات</button>
+                <button class="filter-btn" data-filter="equality">المساواة والتقوى</button>
+                <button class="filter-btn" data-filter="contemplation">التأمل والتفكر</button>
+                <button class="filter-btn" data-filter="forgiveness">التسامح والعفو</button>
+                <button class="filter-btn" data-filter="rhetoric">البلاغة والأساليب</button>
+                <button class="filter-btn" data-filter="grammar">النحو والصرف</button>
+            </div>
+        </div>
+        
+        <div id="quiz-container">
+            <!-- سيتم إضافة الأسئلة هنا ديناميكياً -->
+        </div>
+        
+        <div class="pagination" id="pagination">
+            <!-- سيتم إضافة أزرار الصفحات هنا -->
+        </div>
+        
+        <div class="actions">
+            <button id="submit-btn">تقديم الإجابات</button>
+            <button id="reset-btn">إعادة البدء</button>
+            <button id="show-all-btn">عرض جميع الأسئلة</button>
+        </div>
+        
+        <div class="results" id="results">
+            <div class="results-header">
+                <h2>نتيجة الاختبار</h2>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="score-value">0/0</div>
+                    <div class="stat-label">الدرجة الكلية</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="percentage">0%</div>
+                    <div class="stat-label">النسبة المئوية</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">الإجابات الصحيحة</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="wrong-count">0</div>
+                    <div class="stat-label">الإجابات الخاطئة</div>
+                </div>
+            </div>
+            
+            <div class="score" id="score">0/0</div>
+            <div class="level" id="level"></div>
+            <div class="feedback" id="feedback"></div>
+            
+            <div class="correct-answers" id="correct-answers">
+                <h3>الإجابات الصحيحة:</h3>
+                <!-- سيتم إضافة الإجابات الصحيحة هنا -->
+            </div>
+            
+            <div class="recommendations" id="recommendations">
+                <h3>نصائح للمراجعة:</h3>
+                <!-- سيتم إضافة النصائح هنا -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الأسئلة الشاملة من الملف
+        const questions = [
+            // أسئلة القيم في القرآن
+            {
+                id: 1,
+                text: "الجانب الذي أولى القرآن الكريم اهتماماً بالغاً في تنشئة جيل مسلم قادر على البناء والتعمير هو:",
+                options: [
+                    "الجانب الاجتماعي",
+                    "الجانب الأسري",
+                    "الجانب النفسي والقيمي",
+                    "الجانب التعليمي"
+                ],
+                correct: 2,
+                explanation: "الجانب النفسي والقيمي هو الأساس في بناء الشخصية المسلمة القادرة على تحمل مسؤولية الخلافة في الأرض.",
+                category: "quran-values"
+            },
+            {
+                id: 2,
+                text: "السورة التي تحدثت عن العقل بأنه قيمة واجبة على الجميع وهي السبيل للتقوى هي:",
+                options: [
+                    "سورة فصّلت",
+                    "سورة النساء",
+                    "سورة الأنعام",
+                    "سورة الشورى"
+                ],
+                correct: 1,
+                explanation: "سورة النساء تؤكد على قيمة العقل وأهميته في الوصول إلى التقوى.",
+                category: "quran-values"
+            },
+            {
+                id: 3,
+                text: "الهدف من دراسة الآيات الكريمة في درس القيم الإنسانية في القرآن هو:",
+                options: [
+                    "تقديم قيم إنسانية وأخلاقية تغذي الروح",
+                    "تهذيب العلاقات",
+                    "تقويم العلاقات",
+                    "جميع ما ذكر"
+                ],
+                correct: 3,
+                explanation: "تهدف دراسة الآيات إلى تحقيق جميع هذه الأهداف: تغذية الروح، وتهذيب العلاقات، وتقويمها.",
+                category: "quran-values"
+            },
+            {
+                id: 4,
+                text: "السورة التي تحدثت عن التأمل والتفكر تكريماً للعقل الإنساني هي:",
+                options: [
+                    "سورة فصّلت",
+                    "سورة النساء",
+                    "سورة الأنعام",
+                    "سورة الشورى"
+                ],
+                correct: 2,
+                explanation: "سورة الأنعام تحث على التأمل والتفكر في مخلوقات الله، وهو تكريم للعقل الإنساني.",
+                category: "quran-values"
+            },
+            {
+                id: 5,
+                text: "السورة التي بينت أن التقوى ميزان التفاضل بين الناس عند الله هي:",
+                options: [
+                    "سورة النساء",
+                    "سورة الحجرات",
+                    "سورة الأنعام",
+                    "سورة فصّلت"
+                ],
+                correct: 1,
+                explanation: "سورة الحجرات تؤكد أن التقوى هي ميزان التفاضل بين الناس عند الله تعالى.",
+                category: "quran-values"
+            },
+            
+            // أسئلة العدل والأمانات
+            {
+                id: 6,
+                text: "الجذر اللغوي للكلمتين (تؤدُّوا، يَعِظُكُمْ) في آية الأمانات هو:",
+                options: [
+                    "أدو / يعظ",
+                    "أدي / يعظ",
+                    "أدي / وعظ",
+                    "أدو / وعظ"
+                ],
+                correct: 1,
+                explanation: "الجذر اللغوي للكلمتين هو (أدي) و(يعظ) على الترتيب.",
+                category: "justice"
+            },
+            {
+                id: 7,
+                text: "المقصود بالتركيب (إنَّ اللهَ نِعِمَّا يَعِظُكُمْ بِهِ) هو:",
+                options: [
+                    "الفخر",
+                    "المدح",
+                    "الذم",
+                    "النصح"
+                ],
+                correct: 1,
+                explanation: "التركيب يفيد المدح، حيث يمدح الله تعالى عباده بما يهديهم إليه من أداء الأمانات والحكم بالعدل.",
+                category: "justice"
+            },
+            {
+                id: 8,
+                text: "كل مما يأتي يندرج ضمن الجوانب المادية لأداء الأمانات ما عدا:",
+                options: [
+                    "الأموال",
+                    "الممتلكات",
+                    "الكفارات",
+                    "اتقان الأعمال"
+                ],
+                correct: 2,
+                explanation: "الكفارات من الجوانب المعنوية لأداء الأمانات، بينما البقية جوانب مادية.",
+                category: "justice"
+            },
+            {
+                id: 9,
+                text: "الرؤية القرآنية المقصودة بالعدل في قوله تعالى: (وإذا حكمتم بين الناس أن تحكموا بالعدل) هي:",
+                options: [
+                    "تطبيق العدل بدون استثناء والحكم بشريعة الله",
+                    "رد الحقوق إلى أصحابها",
+                    "الأمر بالمعروف والنهي عن المنكر",
+                    "تطبيق أحكام الله في العبادات"
+                ],
+                correct: 0,
+                explanation: "الرؤية القرآنية تؤكد على تطبيق العدل الشامل الذي لا يستثني أحداً في كل شأن، بالحكم بشريعة الله تعالى.",
+                category: "justice"
+            },
+            {
+                id: 10,
+                text: "كل مما يأتي يندرج ضمن الجوانب المعنوية لأداء الأمانات ما عدا:",
+                options: [
+                    "تأدية حقوق الله من الصلاة",
+                    "الكفارات",
+                    "تأدية حقوق الله من الصيام",
+                    "الأموال المادية"
+                ],
+                correct: 3,
+                explanation: "الأموال المادية من الجوانب المادية لأداء الأمانات، بينما البقية جوانب معنوية.",
+                category: "justice"
+            },
+            
+            // أسئلة المساواة والتقوى
+            {
+                id: 11,
+                text: "المعيار الذي بنى عليه الإسلام في التفاضل بين الناس هو:",
+                options: [
+                    "التفاخر بالأنساب",
+                    "التفاضل بالتقوى",
+                    "التفاخر بالمال",
+                    "التفاضل بالمال والأنساب"
+                ],
+                correct: 1,
+                explanation: "جعل الإسلام التقوى معياراً للتفاضل بين الناس، كما في قوله تعالى: 'إن أكرمكم عند الله أتقاكم'.",
+                category: "equality"
+            },
+            {
+                id: 12,
+                text: "الفن البديعي الذي يمثله قوله تعالى: (يا أيها الناس إنا خلقناكم من ذكر وأنثى وجعلناكم شعوباً وقبائل لتعارفوا) هو:",
+                options: [
+                    "الجناس",
+                    "المقابلة",
+                    "الطباق",
+                    "الترادف"
+                ],
+                correct: 1,
+                explanation: "المقابلة بين (شعوباً وقبائل) و(ذكر وأنثى) لإبراز التنوع في الخلق.",
+                category: "equality"
+            },
+            {
+                id: 13,
+                text: "الدلالة الرئيسة من الآية الكريمة: (يا أيها الناس إنا خلقناكم من ذكر وأنثى وجعلناكم شعوباً وقبائل لتعارفوا إن أكرمكم عند الله أتقاكم) هي:",
+                options: [
+                    "معرفة أنساب الناس",
+                    "تقوى الله",
+                    "التعاون بين الشعوب",
+                    "معرفة القبائل التي ينتمي إليها"
+                ],
+                correct: 1,
+                explanation: "التقوى هي المعيار الحقيقي للتفاضل بين الناس، وليس النسب أو القبيلة.",
+                category: "equality"
+            },
+            {
+                id: 14,
+                text: "الغاية من المفردتين (شعوبا وقبائل) الواردة في قوله تعالى: (وجعلناكم شعوباً وقبائل) هي:",
+                options: [
+                    "التفاهم",
+                    "التقارب",
+                    "التزاوح",
+                    "التعارف"
+                ],
+                correct: 3,
+                explanation: "الغاية من التنوع في الخلق هو التعارف بين الناس، كما نصت الآية الكريمة.",
+                category: "equality"
+            },
+            {
+                id: 15,
+                text: "المقصود بالكلمة المخطوط تحتها في قوله تعالى: (فإن أكرمكم عند الله أتقاكم) هو:",
+                options: [
+                    "أكثركم خشية الله",
+                    "أكثركم تقربا إلى الله",
+                    "أكثركم فعل الخيرات",
+                    "أكثركم حبا لله"
+                ],
+                correct: 0,
+                explanation: "التقوى تعني خشية الله ومراقبته في السر والعلن.",
+                category: "equality"
+            },
+            
+            // أسئلة التأمل والتفكر
+            {
+                id: 16,
+                text: "مفرد كلمة (النوى) في قوله تعالى: (إن الله فالق الحب والنوى) هو:",
+                options: [
+                    "النية",
+                    "الثرة",
+                    "نوية",
+                    "نوع"
+                ],
+                correct: 2,
+                explanation: "مفرد النوى هو نوية، وهي بذور الثمار مثل التمر والمشمش.",
+                category: "contemplation"
+            },
+            {
+                id: 17,
+                text: "الجذر اللغوي لـ (دانية) في قوله تعالى: (ومن النخل من طلعها قنوان دانية) هو:",
+                options: [
+                    "دني",
+                    "ندي",
+                    "دنى",
+                    "دان"
+                ],
+                correct: 2,
+                explanation: "الجذر اللغوي للكلمة هو (دنى) بمعنى القرب، فالقنوان دانية أي قريبة سهلة المنال.",
+                category: "contemplation"
+            },
+            {
+                id: 18,
+                text: "الآية الكريمة التي أشارت إلى توظيف الكلمة توظيفاً مجازياً هي:",
+                options: [
+                    "(إن الله فالق الحب والنوى)",
+                    "(يخرج الحي من الميت ومخرج الميت من الحي)",
+                    "(وهو الذي جعل لكم النجوم لتهتدوا)",
+                    "(فالق الإصباح وجعل الليل سكنا والشمس والقمر حسبانا)"
+                ],
+                correct: 3,
+                explanation: "آية (فالق الإصباح) استخدمت كلمة (فالق) مجازياً بمعنى شق ضياء الصباح من ظلام الليل.",
+                category: "contemplation"
+            },
+            {
+                id: 19,
+                text: "الوظيفة الفنية التي يؤدِّيها الطباق في تأييد المضمون وتوضيح المعنى هي:",
+                options: [
+                    "إبراز المعنى وتمكينه في نفس السامع",
+                    "تقوية العلاقة بين الألفاظ والمعاني",
+                    "التحسين في الكلمات من ناحية اللفظ",
+                    "تقريب المعنى"
+                ],
+                correct: 0,
+                explanation: "الطباق يساعد في إبراز المعنى وتمكينه في نفس السامع من خلال المقابلة بين الأضداد.",
+                category: "contemplation"
+            },
+            {
+                id: 20,
+                text: "الآية الكريمة التي جاءت نهايتها مرتكزة على مضمون التأمل والتفكر والتدبر في إنشاء الخلائق هي:",
+                options: [
+                    "قال تعالى: (قد فصلنا الآيات لقوم يعلمون)",
+                    "قال تعالى: (قد فصلنا الآيات لقوم يفقهون)",
+                    "قال تعالى: (ذلكم الله فأنى تؤفكون)",
+                    "قال تعالى: (إن في ذلكم لآيات لقوم يؤمنون)"
+                ],
+                correct: 3,
+                explanation: "آية (إن في ذلكم لآيات لقوم يؤمنون) تختم الحديث عن دلائل قدرة الله في الخلق، مما يتطلب التأمل والتفكر.",
+                category: "contemplation"
+            },
+            
+            // أسئلة التسامح والعفو
+            {
+                id: 21,
+                text: "المرتبة التي توافق قوله تعالى (ولمن صبر وغفر إن ذلك لمن عزم الأمور) من مراتب التعامل مع المسيء هي:",
+                options: [
+                    "العدل",
+                    "الفضل",
+                    "الظلم",
+                    "الإحسان"
+                ],
+                correct: 1,
+                explanation: "هذه مرتبة الفضل التي تتجاوز العدل إلى العفو والصفح مع الصبر.",
+                category: "forgiveness"
+            },
+            {
+                id: 22,
+                text: "المرتبة التي توافق قوله تعالى (وجزاء سيئة سيئة مثلها) من مراتب التعامل مع المسيء هي:",
+                options: [
+                    "العدل",
+                    "الفضل",
+                    "الظلم",
+                    "الإحسان"
+                ],
+                correct: 0,
+                explanation: "هذه مرتبة العدل التي تقتضي معاقبة المسيء بمثل ما فعل.",
+                category: "forgiveness"
+            },
+            {
+                id: 23,
+                text: "المرتبة التي توافق قوله تعالى (فمن عفا وأصلح فأجره على الله) من مراتب التعامل مع المسيء هي:",
+                options: [
+                    "العدل",
+                    "الفضل",
+                    "الظلم",
+                    "الإحسان"
+                ],
+                correct: 1,
+                explanation: "هذه مرتبة الفضل التي تتضمن العفو والإصلاح معاً.",
+                category: "forgiveness"
+            },
+            {
+                id: 24,
+                text: "العامل الرئيس من أهل الإحسان الذين يقابلون الإساءة بالإحسان والعداوة بالسماحة هو:",
+                options: [
+                    "تغيير في شخصية أهل الإحسان إلى الأفضل",
+                    "التقرب من الله",
+                    "الإبتعاد عن المشاكل بين الناس",
+                    "تغيير موقف الأعداء والمسيئين"
+                ],
+                correct: 3,
+                explanation: "الهدف الأساسي من مقابلة الإساءة بالإحسان هو تغيير موقف الأعداء والمسيئين وتحويل العداوة إلى مودة.",
+                category: "forgiveness"
+            },
+            {
+                id: 25,
+                text: "الفن البديعي الذي أظهر توظيف أسلوبي الترغيب والترهيب في بيان العاقبة والجزاء في الآيات الكريمة هو:",
+                options: [
+                    "الجناس",
+                    "المقابلة/الطباق",
+                    "المقابلة",
+                    "الطباق"
+                ],
+                correct: 1,
+                explanation: "المقابلة والطباق يظهران المقارنة بين جزاء الملتزم والمحسن وعاقبة المسيء.",
+                category: "forgiveness"
+            },
+            
+            // أسئلة البلاغة والأساليب
+            {
+                id: 26,
+                text: "الفن البديعي الذي يمثله قوله تعالى: (ولا تستوي الحسنة ولا السيئة) هو:",
+                options: [
+                    "الجناس",
+                    "المقابلة",
+                    "الطباق",
+                    "الترادف"
+                ],
+                correct: 2,
+                explanation: "الطباق بين الحسنة والسيئة لإبراز التباين بينهما.",
+                category: "rhetoric"
+            },
+            {
+                id: 27,
+                text: "المعنى البلاغي المجازي الذي خرج إليه أسلوب الاستفهام في قوله تعالى: (فأنى تؤفكون) هو:",
+                options: [
+                    "التقرير",
+                    "التعجب/الاستنكار",
+                    "النفي",
+                    "الإنكار"
+                ],
+                correct: 1,
+                explanation: "أسلوب الاستفهام في الآية يحمل معنى التعجب والاستنكار من إعراض المشركين عن آيات الله.",
+                category: "rhetoric"
+            },
+            {
+                id: 28,
+                text: "المعنى البلاغي المجازي الذي خرج إليه أسلوب الاستفهام في قوله تعالى: (ومن أحسن قولاً ممن دعا إلى الله وعمل صالحاً) هو:",
+                options: [
+                    "التقرير",
+                    "التعجب",
+                    "النفي",
+                    "الإنكار"
+                ],
+                correct: 2,
+                explanation: "أسلوب الاستفهام هنا يفيد النفي، أي لا أحد أحسن قولاً ممن دعا إلى الله وعمل صالحاً.",
+                category: "rhetoric"
+            },
+            
+            // أسئلة النحو والصرف
+            {
+                id: 29,
+                text: "الجذر اللغوي لـ (يُلَقَّاهَا) في قوله تعالى: (وما يلقاها إلا الذين صبروا) هو:",
+                options: [
+                    "لقو",
+                    "يلق",
+                    "لاق",
+                    "لقي"
+                ],
+                correct: 3,
+                explanation: "الجذر اللغوي للكلمة هو (لقي) بمعنى صادف أو حصل عليه.",
+                category: "grammar"
+            },
+            {
+                id: 30,
+                text: "الجذر اللغوي لـ (أتقاكم) في قوله تعالى: (إن أكرمكم عند الله أتقاكم) هو:",
+                options: [
+                    "تقى",
+                    "وقا",
+                    "تقي",
+                    "وقي"
+                ],
+                correct: 0,
+                explanation: "الجذر اللغوي للكلمة هو (تقى) بمعنى اتقى واجتنب.",
+                category: "grammar"
+            }
+        ];
+
+        // تهيئة المتغيرات
+        let userAnswers = new Array(questions.length).fill(-1);
+        let quizSubmitted = false;
+        let currentFilter = 'all';
+        let currentPage = 1;
+        const questionsPerPage = 5;
+        let startTime = new Date();
+        let timerInterval;
+        let bestScore = localStorage.getItem('bestScore') || 0;
+
+        // تحديث لوحة التحكم
+        function updateDashboard() {
+            document.getElementById('total-questions').textContent = questions.length;
+            
+            const answeredCount = userAnswers.filter(answer => answer !== -1).length;
+            document.getElementById('answered-questions').textContent = answeredCount;
+            
+            const progress = (answeredCount / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            
+            document.getElementById('best-score').textContent = `${bestScore}%`;
+        }
+
+        // بدء المؤقت
+        function startTimer() {
+            startTime = new Date();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        // تحديث المؤقت
+        function updateTimer() {
+            const now = new Date();
+            const diff = Math.floor((now - startTime) / 1000);
+            const minutes = Math.floor(diff / 60);
+            const seconds = diff % 60;
+            document.getElementById('timer-display').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // عرض الأسئلة
+        function renderQuestions() {
+            const quizContainer = document.getElementById('quiz-container');
+            quizContainer.innerHTML = '';
+            
+            const filteredQuestions = currentFilter === 'all' 
+                ? questions 
+                : questions.filter(q => q.category === currentFilter);
+            
+            if (filteredQuestions.length === 0) {
+                quizContainer.innerHTML = '<div class="question-card"><p>لا توجد أسئلة في هذا التصنيف</p></div>';
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+            
+            // حساب عدد الصفحات
+            const totalPages = Math.ceil(filteredQuestions.length / questionsPerPage);
+            
+            // تحديد الأسئلة للصفحة الحالية
+            const startIndex = (currentPage - 1) * questionsPerPage;
+            const endIndex = startIndex + questionsPerPage;
+            const currentQuestions = filteredQuestions.slice(startIndex, endIndex);
+            
+            currentQuestions.forEach((question, index) => {
+                const globalIndex = questions.findIndex(q => q.id === question.id);
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                questionCard.setAttribute('data-category', question.category);
+                
+                let optionsHTML = '';
+                question.options.forEach((option, optIndex) => {
+                    const isSelected = userAnswers[globalIndex] === optIndex;
+                    const optionClass = isSelected ? 'option selected' : 'option';
+                    
+                    optionsHTML += `
+                        <div class="${optionClass}" data-question="${globalIndex}" data-option="${optIndex}">
+                            <div class="option-label">${String.fromCharCode(65 + optIndex)}</div>
+                            <div class="option-text">${option}</div>
+                        </div>
+                    `;
+                });
+                
+                // إضافة شارة التصنيف
+                const categoryNames = {
+                    'quran-values': 'القيم في القرآن',
+                    'justice': 'العدل والأمانات',
+                    'equality': 'المساواة والتقوى',
+                    'contemplation': 'التأمل والتفكر',
+                    'forgiveness': 'التسامح والعفو',
+                    'rhetoric': 'البلاغة والأساليب',
+                    'grammar': 'النحو والصرف'
+                };
+                
+                questionCard.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div class="question-number">${question.id}</div>
+                        <span class="category-badge">${categoryNames[question.category]}</span>
+                    </div>
+                    <div class="question-text">${question.text}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                `;
+                
+                quizContainer.appendChild(questionCard);
+            });
+            
+            // إضافة مستمعي الأحداث للخيارات
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', handleOptionClick);
+            });
+            
+            // عرض أزرار الصفحات
+            renderPagination(totalPages);
+            
+            // تحديث لوحة التحكم
+            updateDashboard();
+        }
+
+        // عرض أزرار الصفحات
+        function renderPagination(totalPages) {
+            const paginationDiv = document.getElementById('pagination');
+            paginationDiv.innerHTML = '';
+            
+            if (totalPages <= 1) return;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    renderQuestions();
+                });
+                paginationDiv.appendChild(pageBtn);
+            }
+        }
+
+        // التعامل مع النقر على الخيار
+        function handleOptionClick(e) {
+            if (quizSubmitted) return;
+            
+            const questionIndex = parseInt(e.currentTarget.getAttribute('data-question'));
+            const optionIndex = parseInt(e.currentTarget.getAttribute('data-option'));
+            
+            userAnswers[questionIndex] = optionIndex;
+            renderQuestions();
+        }
+
+        // تقديم الإجابات
+        function submitQuiz() {
+            quizSubmitted = true;
+            clearInterval(timerInterval);
+            
+            // حساب النتيجة
+            let score = 0;
+            let answeredCount = 0;
+            
+            questions.forEach((question, index) => {
+                if (userAnswers[index] !== -1) {
+                    answeredCount++;
+                    if (userAnswers[index] === question.correct) {
+                        score++;
+                    }
+                }
+            });
+            
+            // حفظ أفضل نتيجة
+            const percentage = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
+            if (percentage > bestScore) {
+                bestScore = percentage;
+                localStorage.setItem('bestScore', bestScore);
+            }
+            
+            // عرض النتيجة
+            displayResults(score, answeredCount);
+        }
+
+        // عرض النتائج
+        function displayResults(score, answeredCount) {
+            const resultsDiv = document.getElementById('results');
+            const scoreDiv = document.getElementById('score');
+            const scoreValueDiv = document.getElementById('score-value');
+            const percentageDiv = document.getElementById('percentage');
+            const correctCountDiv = document.getElementById('correct-count');
+            const wrongCountDiv = document.getElementById('wrong-count');
+            const levelDiv = document.getElementById('level');
+            const feedbackDiv = document.getElementById('feedback');
+            const correctAnswersDiv = document.getElementById('correct-answers');
+            const recommendationsDiv = document.getElementById('recommendations');
+            
+            // حساب النسبة المئوية
+            const percentage = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
+            const wrongCount = answeredCount - score;
+            
+            // تحديث الإحصائيات
+            scoreValueDiv.textContent = `${score}/${answeredCount}`;
+            percentageDiv.textContent = `${percentage}%`;
+            correctCountDiv.textContent = score;
+            wrongCountDiv.textContent = wrongCount;
+            
+            // تحديد المستوى
+            let level, levelColor, feedback;
+            if (percentage >= 90) {
+                level = "ممتاز!";
+                levelColor = "#4CAF50";
+                feedback = "أداء رائع! لديك فهم ممتاز للقيم الإنسانية في القرآن.";
+            } else if (percentage >= 70) {
+                level = "جيد جداً";
+                levelColor = "#2196F3";
+                feedback = "أداء جيد، لكن يمكنك تحسين فهمك بمراجعة بعض النقاط.";
+            } else if (percentage >= 50) {
+                level = "مقبول";
+                levelColor = "#FF9800";
+                feedback = "أداء مقبول، لكن تحتاج إلى مراجعة المادة بشكل أعمق.";
+            } else {
+                level = "يحتاج تحسين";
+                levelColor = "#f44336";
+                feedback = "يجب أن تراجع الوحدة الأولى بشكل كامل لتحسين أدائك.";
+            }
+            
+            // تحديث النتيجة
+            scoreDiv.textContent = `${score}/${answeredCount}`;
+            scoreDiv.style.color = levelColor;
+            
+            levelDiv.textContent = level;
+            levelDiv.style.color = levelColor;
+            
+            feedbackDiv.textContent = feedback;
+            
+            // عرض الإجابات الصحيحة للأسئلة التي تم الإجابة عليها فقط
+            let correctAnswersHTML = '<h3>الإجابات الصحيحة:</h3>';
+            questions.forEach((question, index) => {
+                if (userAnswers[index] !== -1) {
+                    const userAnswer = userAnswers[index];
+                    const isCorrect = userAnswer === question.correct;
+                    
+                    correctAnswersHTML += `
+                        <div class="correct-answer">
+                            <p><strong>س ${index + 1}:</strong> ${question.text}</p>
+                            <p><strong>إجابتك:</strong> ${userAnswer !== -1 ? String.fromCharCode(65 + userAnswer) + ' - ' + question.options[userAnswer] : 'لم تُجب'}</p>
+                            <p><strong>الإجابة الصحيحة:</strong> ${String.fromCharCode(65 + question.correct)} - ${question.options[question.correct]}</p>
+                            <p><strong>التوضيح:</strong> ${question.explanation}</p>
+                        </div>
+                    `;
+                }
+            });
+            
+            correctAnswersDiv.innerHTML = correctAnswersHTML;
+            
+            // تقديم النصائح حسب الأداء
+            let recommendationsHTML = '<h3>نصائح للمراجعة:</h3><ul>';
+            
+            if (percentage < 70) {
+                recommendationsHTML += `
+                    <li>راجع سور النساء والأنعام والحجرات وفصلت والشورى</li>
+                    <li>اهتم بفهم القيم الإنسانية التي تناولتها هذه السور</li>
+                    <li>احفظ الآيات الأساسية المتعلقة بالعدل والتقوى والشورى</li>
+                    <li>تدرب على أسئلة مشابهة لتحسين أدائك</li>
+                    <li>راجع معاني المفردات الصعبة في الآيات القرآنية</li>
+                `;
+            } else {
+                recommendationsHTML += `
+                    <li>واصل مراجعة القيم الإنسانية في القرآن</li>
+                    <li>راجع سور أخرى لم تتناولها الوحدة مثل سورة الحجرات</li>
+                    <li>حاول ربط القيم القرآنية بحياتك اليومية</li>
+                    <li>استعد للوحدة القادمة بقراءة موضوعاتها مسبقاً</li>
+                    <li>حاول تفسير آيات جديدة بنفسك لتطوير مهاراتك</li>
+                `;
+            }
+            
+            recommendationsHTML += '</ul>';
+            recommendationsDiv.innerHTML = recommendationsHTML;
+            
+            // إظهار قسم النتائج
+            resultsDiv.style.display = 'block';
+            
+            // التمرير إلى النتائج
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+            
+            // تحديث مظهر الأسئلة للإجابات الصحيحة والخاطئة
+            document.querySelectorAll('.option').forEach(option => {
+                const questionIndex = parseInt(option.getAttribute('data-question'));
+                const optionIndex = parseInt(option.getAttribute('data-option'));
+                const question = questions[questionIndex];
+                
+                if (optionIndex === question.correct) {
+                    option.classList.add('correct');
+                } else if (optionIndex === userAnswers[questionIndex] && optionIndex !== question.correct) {
+                    option.classList.add('wrong');
+                }
+            });
+        }
+
+        // إعادة تعيين الاختبار
+        function resetQuiz() {
+            userAnswers = new Array(questions.length).fill(-1);
+            quizSubmitted = false;
+            currentPage = 1;
+            document.getElementById('results').style.display = 'none';
+            startTimer();
+            renderQuestions();
+        }
+
+        // تصفية الأسئلة حسب الفئة
+        function filterQuestions(category) {
+            currentFilter = category;
+            currentPage = 1;
+            renderQuestions();
+            
+            // تحديث أزرار التصفية
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // إضافة مستمعي الأحداث
+        document.getElementById('submit-btn').addEventListener('click', submitQuiz);
+        document.getElementById('reset-btn').addEventListener('click', resetQuiz);
+        document.getElementById('show-all-btn').addEventListener('click', () => {
+            currentFilter = 'all';
+            currentPage = 1;
+            renderQuestions();
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector('[data-filter="all"]').classList.add('active');
+        });
+
+        // إضافة مستمعي الأحداث لأزرار التصفية
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterQuestions(e.target.getAttribute('data-filter'));
+            });
+        });
+
+        // بدء التطبيق
+        startTimer();
+        renderQuestions();
+    </script>
+</body>
+</html>
